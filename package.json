@@ -1,0 +1,12 @@
+{
+  "name": "campusevents",
+  "version": "1.0.0",
+  "description": "CampusEvents - Mini-projet Cloud Computing",
+  "main": "public/app.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

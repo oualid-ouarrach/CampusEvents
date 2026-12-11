@@ -1,10 +1,26 @@
 [
   {
     "id": 1,
-    "title": "Atelier IoT",
+    "titre": "Atelier React",
+    "date": "2026-12-20",
+    "lieu": "Amphi A",
+    "categorie": "atelier",
+    "description": "Apprenez les bases de React et créez votre première application."
+  },
+  {
+    "id": 2,
+    "titre": "Conférence sur l'IA",
+    "date": "2026-12-22",
+    "lieu": "Amphi B",
+    "categorie": "conférence",
+    "description": "L'impact de l'intelligence artificielle sur le développement logiciel."
+  },
+  {
+    "id": 3,
+    "titre": "Hackathon Cloud",
     "date": "2027-01-15",
-    "location": "Faculté des Sciences d'Agadir",
-    "category": "Atelier",
-    "description": "Introduction aux objets connectés."
+    "lieu": "Salle TP 1",
+    "categorie": "hackathon",
+    "description": "Un hackathon de 24h pour créer des solutions cloud innovantes."
   }
 ]
