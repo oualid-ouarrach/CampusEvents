@@ -1,26 +1,90 @@
 [
   {
     "id": 1,
-    "titre": "Atelier React",
-    "date": "2026-12-20",
-    "lieu": "Amphi A",
+    "titre": "Atelier IoT avec ESP32",
+    "date": "2027-01-15",
+    "heure": "09:00",
+    "duree": "3 h",
+    "lieu": "Faculté des Sciences d'Agadir — Salle TP 4",
     "categorie": "atelier",
-    "description": "Apprenez les bases de React et créez votre première application."
+    "places": 30,
+    "description": "Premiers pas avec l'ESP32 : capteurs, Wi-Fi et envoi de données vers un tableau de bord. Apportez votre ordinateur, les cartes sont fournies."
   },
   {
     "id": 2,
-    "titre": "Conférence sur l'IA",
-    "date": "2026-12-22",
-    "lieu": "Amphi B",
+    "titre": "Conférence : l'IA embarquée en 2027",
+    "date": "2027-01-22",
+    "heure": "14:30",
+    "duree": "1 h 30",
+    "lieu": "Amphithéâtre Ibn Khaldoun",
     "categorie": "conférence",
-    "description": "L'impact de l'intelligence artificielle sur le développement logiciel."
+    "places": 180,
+    "description": "TinyML, inférence sur microcontrôleur et contraintes énergétiques : état de l'art et retours d'expérience industriels."
   },
   {
     "id": 3,
-    "titre": "Hackathon Cloud",
-    "date": "2027-01-15",
-    "lieu": "Salle TP 1",
+    "titre": "Hackathon Cloud & CI/CD",
+    "date": "2027-01-30",
+    "heure": "08:30",
+    "duree": "48 h",
+    "lieu": "Bibliothèque universitaire — Espace coworking",
     "categorie": "hackathon",
-    "description": "Un hackathon de 24h pour créer des solutions cloud innovantes."
+    "places": 80,
+    "description": "En équipes de 3 à 5, déployez une application web complète avec tests automatisés et pipeline CI/CD. Mentors et jury d'enseignants-chercheurs."
+  },
+  {
+    "id": 4,
+    "titre": "Formation Git & GitHub Actions",
+    "date": "2027-02-05",
+    "heure": "10:00",
+    "duree": "4 h",
+    "lieu": "Salle informatique B12",
+    "categorie": "formation",
+    "places": 40,
+    "description": "Branches, pull requests, revues de code et automatisation des tests : le flux de travail collaboratif, de zéro à la fusion dans main."
+  },
+  {
+    "id": 5,
+    "titre": "Atelier TinyML : reconnaître des gestes",
+    "date": "2027-02-12",
+    "heure": "09:00",
+    "duree": "3 h",
+    "lieu": "Faculté des Sciences d'Agadir — Salle TP 2",
+    "categorie": "atelier",
+    "places": 25,
+    "description": "Collecte de données d'accéléromètre, entraînement d'un modèle léger et déploiement sur carte embarquée, étape par étape."
+  },
+  {
+    "id": 6,
+    "titre": "Conférence : cybersécurité des objets connectés",
+    "date": "2027-02-19",
+    "heure": "15:00",
+    "duree": "1 h 30",
+    "lieu": "Amphithéâtre Ibn Khaldoun",
+    "categorie": "conférence",
+    "places": 180,
+    "description": "Chiffrement, modes de fonctionnement des chiffrements par bloc et bonnes pratiques pour sécuriser un parc d'objets connectés."
+  },
+  {
+    "id": 7,
+    "titre": "Hackathon IoT pour le campus intelligent",
+    "date": "2027-02-27",
+    "heure": "08:30",
+    "duree": "24 h",
+    "lieu": "Faculté des Sciences d'Agadir — Hall principal",
+    "categorie": "hackathon",
+    "places": 60,
+    "description": "Imaginez un service connecté pour le campus : énergie, mobilité, salles libres. Prototypes présentés devant un jury le dimanche matin."
+  },
+  {
+    "id": 8,
+    "titre": "Formation hébergement cloud statique",
+    "date": "2027-03-06",
+    "heure": "10:00",
+    "duree": "4 h",
+    "lieu": "Salle informatique B12",
+    "categorie": "formation",
+    "places": 40,
+    "description": "Publier un site statique sur le cloud : hébergement, URL de prévisualisation par pull request et déploiement automatique après fusion."
   }
 ]
