@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>CampusEvents — Événements universitaires à Agadir</title>
+    <meta name="description" content="CampusEvents : ateliers, conférences, hackathons et formations de la Faculté des Sciences d'Agadir." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#" aria-label="CampusEvents — accueil">
+          <span class="mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          </span>
+          Campus<em>Events</em>
+        </a>
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#evenements">Événements</a>
+          <a href="#categories">Catégories</a>
+          <a href="#a-propos">À propos</a>
+          <a class="nav-cta" href="#evenements">Voir le programme</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker"><span class="dot"></span> Faculté des Sciences · Agadir</span>
+          <h1>Les événements du campus, <span class="hl">au même endroit.</span></h1>
+          <p class="lead">Ateliers pratiques, conférences, hackathons et formations : retrouvez tout le programme universitaire, filtrez par catégorie et ajoutez vos rendez-vous au calendrier.</p>
+          <form class="searchbar" id="search-form" role="search">
+            <label class="field">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="search-input" type="search" placeholder="Rechercher un événement, un lieu…" aria-label="Rechercher un événement" autocomplete="off" />
+            </label>
+            <button type="submit">Rechercher</button>
+          </form>
+          <div class="hero-stats" aria-label="Chiffres clés">
+            <div><b id="stat-events">8</b><span>événements au programme</span></div>
+            <div><b>4</b><span>catégories</span></div>
+            <div><b>1</b><span>campus, tout Agadir</span></div>
+          </div>
+        </div>
+        <article class="featured" id="featured" aria-label="Prochain événement"></article>
+      </div>
+    </section>
+
+    <main class="wrap" id="evenements">
+      <div class="section-head">
+        <div>
+          <h2>Programme des événements</h2>
+          <p>Filtrez par catégorie ou recherchez par mot-clé.</p>
+        </div>
+        <label class="sort">Trier
+          <select id="sort-select" aria-label="Trier les événements">
+            <option value="date-asc">Date croissante</option>
+            <option value="date-desc">Date décroissante</option>
+            <option value="title">Titre (A → Z)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie">
+        <button type="button" class="filter-btn active" data-category="all">Tous <span class="count" data-count="all"></span></button>
+        <button type="button" class="filter-btn" data-category="atelier"><span class="swatch" style="background:var(--atelier)"></span>Ateliers <span class="count" data-count="atelier"></span></button>
+        <button type="button" class="filter-btn" data-category="conference"><span class="swatch" style="background:var(--conference)"></span>Conférences <span class="count" data-count="conference"></span></button>
+        <button type="button" class="filter-btn" data-category="hackathon"><span class="swatch" style="background:var(--hackathon)"></span>Hackathons <span class="count" data-count="hackathon"></span></button>
+        <button type="button" class="filter-btn" data-category="formation"><span class="swatch" style="background:var(--formation)"></span>Formations <span class="count" data-count="formation"></span></button>
+      </div>
+
+      <p class="results-line" id="results-line" aria-live="polite"></p>
+      <section class="events-grid" id="events-container" aria-label="Liste des événements"></section>
+
+      <section class="cats" id="categories">
+        <div class="section-head">
+          <div>
+            <h2>Explorer par catégorie</h2>
+            <p>Quatre formats, un même objectif : apprendre en pratiquant.</p>
+          </div>
+        </div>
+        <div class="cats-grid">
+          <button type="button" class="cat-tile tile-atelier" data-goto="atelier">
+            <span class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>
+            <b>Ateliers</b><span>Sessions pratiques, mains sur le clavier : IoT, embarqué, prototypage.</span>
+            <span class="go">Voir les ateliers →</span>
+          </button>
+          <button type="button" class="cat-tile tile-conference" data-goto="conference">
+            <span class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 6a7 7 0 0 1 7 7c0 2.4-1.2 3.8-2.4 5.2-.8 1-1.6 2-1.6 3.8H9c0-1.8-.8-2.8-1.6-3.8C6.2 16.8 5 15.4 5 13a7 7 0 0 1 7-7Z"/></svg></span>
+            <b>Conférences</b><span>Intervenants académiques et industriels sur les sujets qui comptent.</span>
+            <span class="go">Voir les conférences →</span>
+          </button>
+          <button type="button" class="cat-tile tile-hackathon" data-goto="hackathon">
+            <span class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+            <b>Hackathons</b><span>24 à 48 heures en équipe pour construire, tester et présenter un prototype.</span>
+            <span class="go">Voir les hackathons →</span>
+          </button>
+          <button type="button" class="cat-tile tile-formation" data-goto="formation">
+            <span class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5ZM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg></span>
+            <b>Formations</b><span>Parcours courts et certifiants : cloud, CI/CD, outils du développeur.</span>
+            <span class="go">Voir les formations →</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="about" id="a-propos">
+        <div>
+          <h2>Un portail pensé pour la vie du campus</h2>
+          <p>CampusEvents centralise les rendez-vous de la Faculté des Sciences d'Agadir pour que chaque étudiant trouve, en quelques secondes, l'atelier, la conférence ou le hackathon qui correspond à son parcours.</p>
+        </div>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Programme toujours à jour, trié par date</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Filtres par catégorie et recherche instantanée</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ajout au calendrier en un clic</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lisible sur mobile comme sur ordinateur</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span><b>CampusEvents</b> — Faculté des Sciences, Agadir</span>
+        <span>Ateliers · Conférences · Hackathons · Formations</span>
+        <span>Programme d'exemple — données de démonstration</span>
+      </div>
+    </footer>
+
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal modal-wrap" id="modal"></div>
+    </div>
+
+        <script src="app.js"></script>
+  </body>
+</html>
