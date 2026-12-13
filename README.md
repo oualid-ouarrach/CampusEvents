@@ -1,29 +1,64 @@
-# CampusEvents
-
-Mini-projet du module Cloud Computing - Master 2 Systèmes Embarqués, Faculté des Sciences d'Agadir.
+# — Testing & Quality Assurance
 
 ## Présentation
 
-CampusEvents est un portail web permettant de consulter les événements universitaires : conférences, ateliers, formations et hackathons.
+Mini-projet Cloud Computing : portail d'événements
+universitaires avec une chaîne CI/CD et un déploiement
+prévu sur Azure Static Web Apps.
 
-Le but du projet est de mettre en place une chaîne CI/CD pour automatiser les tests et le déploiement du portail sur Azure.
+- Responsable des tests : Imane Idhaddou
+- Branche : testing-deployment
+- Framework de test : Jest
 
-## Objectifs
+## Fonctionnalités du portail
 
-- Développer un portail d'événements universitaires.
-- Automatiser les tests avec GitHub Actions.
-- Prévisualiser les modifications avant leur publication.
-- Bloquer le déploiement en cas d'échec des tests.
-- Déployer les versions validées sur Azure Static Web Apps.
+- Affichage dynamique des événements depuis JSON.
+- Recherche par titre, lieu, description et catégorie.
+- Filtrage par catégorie.
+- Tri par date et par titre.
+- Consultation des détails des événements.
+- Export du calendrier au format ICS.
+- Affichage du prochain événement avec compte à rebours.
+- Statistiques des événements par catégorie.
 
-## Technologies prévues
+## Tests automatisés
 
-- HTML, CSS et JavaScript
-- JSON
-- Node.js
-- GitHub Actions
-- Azure Static Web Apps
+| Fichier | Nombre de tests |
+|---|---:|
+| events.test.js | 10 |
+| validation.test.js | 7 |
+| filters.test.js | 3 |
+| **Total** | **20** |
 
-## Organisation du projet
+## Contributions et corrections
 
-Chaque membre travaille sur une branche dédiée. Les modifications sont intégrées à la branche main via des pull requests.
+- Validation des données des événements.
+- Vérification des identifiants uniques.
+- Validation des dates, horaires, places et durées.
+- Tests de normalisation, filtrage et tri.
+- Correction de la recherche avec ou sans accents.
+- Recherche insensible aux majuscules et minuscules.
+- Gestion d'une liste d'événements vide.
+- Tests fonctionnels manuels.
+- Documentation et captures des tests PASS/FAIL.
+
+## Exécution des tests
+
+Installer les dépendances :
+
+    npm install
+
+Exécuter les tests :
+
+    npm test -- --verbose
+
+## Documentation
+
+
+- [Capture PASS](docs/screenshots/PASS.png)
+- [Capture FAIL](docs/screenshots/FAIL.png)
+
+## Intégration CI/CD
+
+Les tests automatisés permettent de détecter les anomalies
+et de prévenir les régressions avant le déploiement.
