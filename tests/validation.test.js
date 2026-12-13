@@ -48,3 +48,21 @@ test('Event capacity is valid', () => {
         expect(event.places).toBeGreaterThan(0);
     });
 });
+
+
+test('All events have valid durations', () => {
+    events.forEach(event => {
+        expect(typeof event.duree).toBe('string');
+
+        const match = event.duree.trim()
+            .match(/^(\d+)\s*h(?:\s*(\d+))?$/i);
+
+        expect(match).not.toBeNull();
+
+        const hours = Number(match[1]);
+        const minutes = Number(match[2] || 0);
+
+        expect(minutes).toBeLessThan(60);
+        expect(hours * 60 + minutes).toBeGreaterThan(0);
+    });
+});

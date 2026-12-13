@@ -182,6 +182,7 @@ function renderFeatured() {
     '<div><b>' + mins + '</b><span>minutes</span></div></div>' +
     '<button type="button" class="btn" id="featured-btn">Voir les détails</button></div>';
   document.getElementById("featured-btn").addEventListener("click", function () { openModal(next.id); });
+  
 }
 
 /* Modal + ajout au calendrier (.ics) */
