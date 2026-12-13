@@ -79,10 +79,10 @@ function cardHtml(ev) {
 }
 
 function visibleEvents() {
-  var q = state.query.trim().toLowerCase();
+  var q = normalizeCategory(state.query.trim());
   var list = EVENTS.filter(function (ev) {
     var okCat = state.category === "all" || ev.categorie === state.category;
-    var hay = (ev.titre + " " + ev.lieu + " " + ev.description + " " + CATEGORIES[ev.categorie]).toLowerCase();
+    var hay = normalizeCategory(ev.titre + " " + ev.lieu + " " + ev.description + " " + CATEGORIES[ev.categorie]);
     return okCat && (!q || hay.indexOf(q) !== -1);
   });
   list.sort(function (a, b) {
