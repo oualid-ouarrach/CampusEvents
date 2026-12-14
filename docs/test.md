@@ -41,3 +41,35 @@ A duplicate event ID was temporarily introduced to demonstrate failure detection
 ## 5. Conclusion
 
 All 19 automated tests passed successfully. Manual validation was completed. The tests are ready for integration into the CI/CD pipeline.
+
+## 6. Final integration - 14/12/2026
+
+Integration commit: 3201dd7
+
+| Test suite | Passed |
+|---|---:|
+| events.test.js | 10 |
+| validation.test.js | 7 |
+| filters.test.js | 3 |
+| calendar.test.js | 5 |
+| Total | 25 |
+
+- Test suites: 4/4 passed.
+- Tests: 25/25 passed.
+- Failed tests: 0.
+- Execution time: 3.485 s.
+- Functional browser validation completed.
+- Empty event rendering corrected.
+- Calendar duration calculation corrected.
+
+## 7. Dependency audit
+
+- Production dependencies: 0 reported vulnerabilities.
+- Development dependencies: 18 moderate vulnerabilities.
+- Current Jest version retained for integration stability.
+
+## 8. CI/CD validation
+
+Azure preview deployment succeeded in pull request #4.
+Final production deployment and CI failure demonstration
+remain to be validated.
