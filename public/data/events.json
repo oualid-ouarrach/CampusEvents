@@ -1,10 +1,90 @@
 [
   {
-    "id": 1,
-    "title": "Atelier IoT",
+    "categorie": "atelier",
     "date": "2027-01-15",
-    "location": "Faculté des Sciences d'Agadir",
-    "category": "Atelier",
-    "description": "Introduction aux objets connectés."
+    "description": "Exemple : introduction aux objets connectés avec ESP32, capteurs et protocoles MQTT.",
+    "id": 1,
+    "lieu": "Faculté des Sciences d'Agadir",
+    "titre": "Atelier IoT avec ESP32",
+    "heure": "09:00",
+    "duree": "3 h",
+    "places": 30
+  },
+  {
+    "categorie": "conférence",
+    "date": "2027-01-20",
+    "description": "Exemple : impact de l'intelligence artificielle sur les systèmes embarqués et le développement logiciel.",
+    "id": 2,
+    "lieu": "Amphithéâtre principal",
+    "titre": "Conférence sur l'intelligence artificielle",
+    "heure": "14:30",
+    "duree": "1 h 30",
+    "places": 180
+  },
+  {
+    "categorie": "hackathon",
+    "date": "2027-01-24",
+    "description": "Exemple : hackathon en équipe pour créer et déployer une application cloud avec une chaîne CI/CD.",
+    "id": 3,
+    "lieu": "Salle TP Informatique",
+    "titre": "Hackathon Cloud Computing",
+    "heure": "08:30",
+    "duree": "48 h",
+    "places": 80
+  },
+  {
+    "categorie": "formation",
+    "date": "2027-01-28",
+    "description": "Exemple : branches, pull requests, résolution de conflits et bonnes pratiques de collaboration.",
+    "id": 4,
+    "lieu": "Salle TP Informatique",
+    "titre": "Formation Git et GitHub",
+    "heure": "10:00",
+    "duree": "4 h",
+    "places": 40
+  },
+  {
+    "categorie": "atelier",
+    "date": "2027-02-03",
+    "description": "Exemple : programmation de microcontrôleurs STM32 et communication UART, SPI et I2C.",
+    "id": 5,
+    "lieu": "Laboratoire Systèmes Embarqués",
+    "titre": "Atelier Systèmes Embarqués",
+    "heure": "09:00",
+    "duree": "3 h",
+    "places": 25
+  },
+  {
+    "categorie": "conférence",
+    "date": "2027-02-10",
+    "description": "Exemple : principes de sécurité des applications web et protection des données.",
+    "id": 6,
+    "lieu": "Amphithéâtre principal",
+    "titre": "Conférence Cybersécurité",
+    "heure": "15:00",
+    "duree": "1 h 30",
+    "places": 180
+  },
+  {
+    "categorie": "formation",
+    "date": "2027-02-17",
+    "description": "Exemple : hébergement d'un site statique sur Firebase Hosting (Google Cloud), URL de prévisualisation par pull request et déploiement automatisé.",
+    "id": 7,
+    "lieu": "Salle TP Informatique",
+    "titre": "Formation Firebase Hosting",
+    "heure": "10:00",
+    "duree": "4 h",
+    "places": 40
+  },
+  {
+    "categorie": "hackathon",
+    "date": "2027-02-21",
+    "description": "Exemple : prototyper en équipe une solution numérique utile pour la vie universitaire.",
+    "id": 8,
+    "lieu": "Faculté des Sciences d'Agadir",
+    "titre": "Hackathon Innovation Campus",
+    "heure": "08:30",
+    "duree": "24 h",
+    "places": 60
   }
 ]
