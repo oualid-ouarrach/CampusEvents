@@ -11,6 +11,15 @@
 function normalizeCategory(value) {
   return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
+function durationMinutes(value) {
+  var match = String(value).trim().match(/^([0-9]+)\s*h(?:\s*([0-9]+))?$/i);
+  if (!match) return 120;
+  var hours = Number(match[1]);
+  var minutes = Number(match[2] || 0);
+  var total = hours * 60 + minutes;
+  return minutes < 60 && total > 0 ? total : 120;
+}
+
 function normalizeEvent(event) {
   return {
     id: event.id,
@@ -161,6 +170,11 @@ document.getElementById("sort-select").addEventListener("change", function () {
 
 /* Featured = prochain événement à venir (sinon le premier du programme) */
 function renderFeatured() {
+  if (!EVENTS.length) {
+    document.getElementById("featured").innerHTML =
+      "<h2>Aucun evenement programme</h2>";
+    return;
+  }
   var sorted = EVENTS.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var next = sorted.filter(function (e) { return parseDate(e.date) >= today; })[0] || sorted[0];
@@ -223,7 +237,7 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") clos
 function downloadIcs(ev) {
   var p = ev.date.split("-"), hm = ev.heure.split(":");
   var start = new Date(+p[0], +p[1] - 1, +p[2], +hm[0], +hm[1]);
-  var end = new Date(start.getTime() + 2 * 3600000);
+  var end = new Date(start.getTime() + durationMinutes(ev.duree) * 60000);
   function stamp(d) {
     function z(n) { return (n < 10 ? "0" : "") + n; }
     return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + "T" + z(d.getHours()) + z(d.getMinutes()) + "00";
@@ -253,5 +267,5 @@ fetch("data/events.json")
 
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { normalizeEvent, normalizeCategory, filterEvents };
+  module.exports = { normalizeEvent, normalizeCategory, filterEvents, durationMinutes };
 }
