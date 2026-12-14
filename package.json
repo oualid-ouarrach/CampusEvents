@@ -1,0 +1,18 @@
+{
+  "name": "campusevents",
+  "version": "1.0.0",
+  "description": "Mini-projet du module Cloud Computing - Master 2 Systèmes Embarqués, Faculté des Sciences d'Agadir.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
