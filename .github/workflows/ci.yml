@@ -1,8 +1,10 @@
-name: CI-CD
+
+name: CampusEvents CI-CD
 
 on:
   push:
     branches: [main]
+
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, closed]
@@ -10,28 +12,36 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  issues: write
 
 jobs:
-  validation:
+
+  testing:
     if: github.event.action != 'closed'
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '22'
 
-      - name: Validate events JSON
-        run: node -e "JSON.parse(require('fs').readFileSync('public/data/events.json', 'utf8'))"
+      - name: Install dependencies
+        run: npm ci
 
-  deploy:
-    needs: validation
+      - name: Run automated tests
+        run: npm test
+
+  deployment:
+    needs: testing
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Deploy to Azure
         uses: Azure/static-web-apps-deploy@v1
@@ -39,11 +49,11 @@ jobs:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           action: upload
-          app_location: public
+          app_location: "public"
           api_location: ""
           output_location: ""
           skip_app_build: true
-          production_branch: main
+          production_branch: "main"
 
   close_preview:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
